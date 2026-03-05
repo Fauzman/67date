@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>67 Date with Rithvika 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@600&display=swap" rel="stylesheet">
+    <style>
+        /* Romantic Background & General Styling */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* The Shake Animation (Google Meme Style - Seesaw) */
+        @keyframes seesawShake {
+            0% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(-3deg); }
+            50% { transform: translateY(15px) rotate(3deg); }
+            75% { transform: translateY(-15px) rotate(-3deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        .shake-active {
+            animation: seesawShake 0.6s ease-in-out infinite;
+            transform-origin: center center;
+        }
+
+        /* The Invite Card */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+            border: 4px dashed #ff69b4;
+            position: relative;
+        }
+
+        /* Pixel Art Vibe Title */
+        h1 {
+            font-family: 'Press Start 2P', cursive;
+            color: #ff1493;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px #ffe4e1;
+        }
+
+        h2 {
+            color: #ff69b4;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        /* 67 Meme Hands Animation */
+        .hands-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            font-size: 3rem;
+            margin: 20px 0;
+        }
+
+        .hand-left {
+            animation: scaleLeft 1s ease-in-out infinite;
+        }
+
+        .hand-right {
+            animation: scaleRight 1s ease-in-out infinite;
+        }
+
+        @keyframes scaleLeft {
+            0%, 100% { transform: translateY(-15px); }
+            50% { transform: translateY(15px); }
+        }
+
+        @keyframes scaleRight {
+            0%, 100% { transform: translateY(15px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Agenda List */
+        .agenda {
+            text-align: left;
+            list-style-type: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .agenda li {
+            background: #fff0f5;
+            margin: 12px 0;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border-left: 6px solid #ff1493;
+            font-size: 1.05rem;
+            color: #333;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .agenda li:hover {
+            transform: translateX(5px);
+        }
+
+        /* Call to Action Button */
+        button {
+            font-family: 'Press Start 2P', cursive;
+            background-color: #ff1493;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 0.8rem;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+            transition: background-color 0.3s, transform 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #ff0055;
+            transform: scale(1.05);
+        }
+
+        /* Floating Hearts Animation Background */
+        .floating-heart {
+            position: fixed;
+            top: 100vh;
+            font-size: 1.5rem;
+            animation: floatUp linear forwards;
+            z-index: 1;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body id="body-container">
+
+    <div class="card">
+        <h1>For Rithvika 💖</h1>
+        <h2>The greatest date to EVER happen.</h2>
+        
+        <div class="hands-container">
+            <div class="hand-left">🫴</div>
+            <div class="hand-right">🫴</div>
+        </div>
+
+        <ul class="agenda">
+            <li><strong>1)</strong> Moment of silence (67 seconds)</li>
+            <li><strong>2)</strong> Dance party (67 minutes)</li>
+            <li><strong>3)</strong> Watch Telugu movie (67 minutes)</li>
+            <li><strong>4)</strong> Watch Lupin (67 minutes)</li>
+            <li><strong>5)</strong> CHILL time (67 minutes)</li>
+        </ul>
+
+        <button onclick="activate67Shake()">Accept 67 Date!</button>
+    </div>
+
+    <script>
+        // --- 1. Floating Hearts Logic ---
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            
+            // Randomly choose a pixel-style heart or regular cute emojis
+            const emojis = ['❤️', '💖', '✨', '💕', '🫶'];
+            heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            // Randomize starting position horizontally
+            heart.style.left = Math.random() * 100 + 'vw';
+            
+            // Randomize animation duration (speed of falling) and size
+            const duration = Math.random() * 3 + 4; // Between 4 and 7 seconds
+            heart.style.animationDuration = duration + 's';
+            heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+            
+            document.body.appendChild(heart);
+            
+            // Clean up heart after it floats off screen
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // Generate a new heart every 400ms
+        setInterval(createHeart, 400);
+
+
+        // --- 2. The "67 Meme" Screen Shake Logic ---
+        function activate67Shake() {
+            const bodyContainer = document.getElementById('body-container');
+            
+            // Add the shake class to the body
+            bodyContainer.classList.add('shake-active');
+            
+            // Change button text for humor
+            const btn = document.querySelector('button');
+            btn.innerText = "SIX SEVEN!!! 🗣️🔥";
+            
+            // Stop the shaking after 2.5 seconds
+            setTimeout(() => {
+                bodyContainer.classList.remove('shake-active');
+                btn.innerText = "See you Friday! 💖";
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
